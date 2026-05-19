@@ -21,7 +21,6 @@ export class Bat {
     create() {
         this.bat = this.scene.add
             .image(this.x, this.y, `bat${this.player}${BAT_STATES.normal}`)
-            .setOrigin(0.5, 0.5)
             .setDepth(Layer.bats);
     }
 

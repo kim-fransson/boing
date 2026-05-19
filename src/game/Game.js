@@ -1,4 +1,4 @@
-import { Bat } from "./entities";
+import { Ball, Bat } from "./entities";
 import { Layer } from "./layers";
 
 class Game {
@@ -9,11 +9,13 @@ class Game {
         this.scene = scene;
         this.table = null;
         this.bats = [new Bat(scene, 0), new Bat(scene, 1)];
+        this.ball = new Ball(scene);
     }
 
     create() {
         this.createBackground();
         this.bats.forEach((bat) => bat.create());
+        this.ball.create();
     }
 
     createBackground() {
