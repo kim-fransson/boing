@@ -1,20 +1,16 @@
 import Phaser from 'phaser';
+import Game from '../Game';
 
 export class Play extends Phaser.Scene {
     constructor() {
         super('Play')
     }
 
-    preload() {
-    }
-
     create() {
-        this.add.image(
-            this.scale.width / 2,
-            this.scale.height / 2,
-            'table'
-        );
+        this.game = new Game(this);
+        this.game.create();
     }
-
-    update() {}
+    update() {
+        this.game.update();
+    }
 }
