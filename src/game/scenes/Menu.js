@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import Game from '../Game';
-
-const MENU_DEPTH = 10;
+import { Layer } from '../layers';
 
 export class Menu extends Phaser.Scene {
     constructor() {
@@ -15,7 +14,7 @@ export class Menu extends Phaser.Scene {
         this.game.create();
 
         this.menuImages = [0, 1].map((i) =>
-            this.add.image(0, 0, `menu${i}`).setOrigin(0, 0).setDepth(MENU_DEPTH)
+            this.add.image(0, 0, `menu${i}`).setOrigin(0, 0).setDepth(Layer.menu)
         );
 
         this.updateMenu();

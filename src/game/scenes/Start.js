@@ -53,6 +53,7 @@ export class Start extends Phaser.Scene {
 
         // Digits: digit<colour><digit>
         // colour 0 = grey, 1 = blue, 2 = green
+        // digit 0-9
         for (let c = 0; c < 3; c++) {
             for (let d = 0; d < 10; d++) {
                 this.load.image(`digit${c}${d}`, `assets/images/digit${c}${d}.png`);
@@ -61,7 +62,7 @@ export class Start extends Phaser.Scene {
     }
 
     create() {
-        this.themeMusic = this.sound.add('theme', { loop: true, volume: 0.3 });
+        this.themeMusic = this.sound.add('theme', { loop: true, volume: 0.0 });
         this.themeMusic.play();
 
         this.scene.start('Menu');

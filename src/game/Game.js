@@ -1,3 +1,6 @@
+import { Bat } from "./entities";
+import { Layer } from "./layers";
+
 class Game {
     /**
      * @param {Phaser.Scene} scene 
@@ -5,20 +8,24 @@ class Game {
     constructor(scene) {
         this.scene = scene;
         this.table = null;
+        this.bats = [new Bat(scene, 0), new Bat(scene, 1)];
     }
 
     create() {
         this.createBackground();
+        this.bats.forEach((bat) => bat.create());
     }
 
     createBackground() {
         this.table = this.scene.add
             .image(0, 0, 'table')
             .setOrigin(0, 0)
-            .setDepth(0);
+            .setDepth(Layer.table);
     }
 
-    update() { }
+    update() {
+        this.bats.forEach((bat) => bat.update());
+    }
 }
 
 export default Game;
