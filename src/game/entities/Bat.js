@@ -10,12 +10,18 @@ export const BAT_STATES = {
 }
 
 export class Bat {
-    constructor(scene, player) {
+    constructor(scene, player, moveFunction) {
         this.scene = scene;
         this.player = player;
         this.x = player === 0 ? BAT_MARGIN : WIDTH - BAT_MARGIN;
         this.y = HALF_HEIGHT;
         this.bat = null;
+
+        if (moveFunction) {
+            this.moveFunction = moveFunction;
+        } else {
+            // ai
+        }
     }
 
     create() {
@@ -24,5 +30,15 @@ export class Bat {
             .setDepth(Layer.bats);
     }
 
-    update() { }
+    update() {
+        if (!this.moveFunction) {
+            return;
+        }
+
+        const dy = this.moveFunction()
+
+        this.y = Math.min(400, Math.max(80, this.y + dy));
+
+        this.bat.setPosition(this.x, this.y);
+    }
 }
