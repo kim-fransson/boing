@@ -23,6 +23,14 @@ class Game {
             .setDepth(Layer.table);
     }
 
+    spawnImpact(x, y) {
+        const sprite = this.scene.add
+            .sprite(x, y, 'impact0')
+            .setDepth(Layer.impacts)
+            .play('impact');
+        sprite.once('animationcomplete', () => sprite.destroy());
+    }
+
     update() {
         this.bats.forEach((bat) => bat.update());
         this.ball.update();

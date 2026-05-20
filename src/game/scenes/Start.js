@@ -66,6 +66,19 @@ export class Start extends Phaser.Scene {
         this.themeMusic = this.sound.add('theme', { loop: true, volume: 0.0 });
         this.themeMusic.play();
 
+        this.anims.create({
+            key: 'impact',
+            frames: [
+                { key: 'impact0' },
+                { key: 'impact1' },
+                { key: 'impact2' },
+                { key: 'impact3' },
+                { key: 'impact4' },
+            ],
+            frameRate: 30,
+            repeat: 0,
+        });
+
         this.scene.start('Menu');
     }
 }

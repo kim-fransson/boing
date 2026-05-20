@@ -50,6 +50,7 @@ export class Ball {
 
                 if (isBatCollision) {
                     bat.onBallHit();
+                    this.scene.game.spawnImpact(this.x - newDirX * 10, this.y);
 
                     this.dx = -this.dx;
                     this.dy = differenceY / BAT_HEIGHT;
@@ -75,6 +76,10 @@ export class Ball {
             if (Math.abs(this.y - HALF_HEIGHT) > BALL_WALL_DISTANCE) {
                 this.dy = -this.dy;
                 this.y += this.dy;
+                this.scene.game.spawnImpact(this.x, this.y);
+                this.scene.sound.play('bounceSynth');
+                const bounceVariant = Math.floor(Math.random() * 5);
+                this.scene.sound.play(`bounce${bounceVariant}`);
             }
         }
 
