@@ -3,10 +3,14 @@ import {
     BALL_INITIAL_DY,
     BALL_INITIAL_SPEED,
     BALL_WALL_DISTANCE,
+    BAT_HALF_HEIGHT,
+    BAT_HEIGHT,
     HALF_HEIGHT,
     HALF_WIDTH,
+    PLAY_AREA,
 } from "../constants";
 import { Layer } from "../layers";
+import { normalize } from "../utils";
 
 export class Ball {
     constructor(scene, dx = BALL_INITIAL_DX, dy = BALL_INITIAL_DY) {
@@ -22,15 +26,45 @@ export class Ball {
 
     update() {
         for (let i = 0; i < this.speed; i++) {
+            const originalX = this.x;
             this.x += this.dx;
             this.y += this.dy;
+
+            const crossedBatPlane =
+                Math.abs(this.x - HALF_WIDTH) >= PLAY_AREA &&
+                Math.abs(originalX - HALF_WIDTH) < PLAY_AREA;
+
+            if (crossedBatPlane) {
+                let newDirX;
+                let bat;
+                if (this.x < HALF_WIDTH) {
+                    newDirX = 1;
+                    bat = this.scene.game.bats[0];
+                } else {
+                    newDirX = -1;
+                    bat = this.scene.game.bats[1];
+                }
+
+                const differenceY = this.y - bat.y;
+                const isBatCollision = differenceY > -BAT_HALF_HEIGHT && differenceY < BAT_HALF_HEIGHT;
+
+                if (isBatCollision) {
+                    this.dx = -this.dx;
+                    this.dy = differenceY / BAT_HEIGHT;
+                    this.dy = Math.min(Math.max(this.dy, -1), 1);
+                    this.speed += 0.5;
+                    [this.dx, this.dy] = normalize(this.dx, this.dy);
+                }
+            }
+
+            if (Math.abs(this.y - HALF_HEIGHT) > BALL_WALL_DISTANCE) {
+                this.dy = -this.dy;
+                this.y += this.dy;
+            }
         }
 
 
-        if (Math.abs(this.y - HALF_HEIGHT) > BALL_WALL_DISTANCE) {
-            this.dy = -this.dy;
-            this.y += this.dy;
-        }
+
         this.ball.setPosition(this.x, this.y);
     }
 }
