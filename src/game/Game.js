@@ -14,7 +14,6 @@ class Game {
 
     create() {
         this.createBackground();
-        this.bats.forEach((bat) => bat.create());
     }
 
     createBackground() {

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { HEIGHT, WIDTH } from './constants.js';
 import { Start, Menu, Play, GameOver } from './scenes/index.js';
 
 const config = {
@@ -6,8 +7,8 @@ const config = {
     title: 'Boing!',
     description: '',
     parent: 'game-container',
-    width: 800,
-    height: 480,
+    width: WIDTH,
+    height: HEIGHT,
     backgroundColor: '#000000',
     pixelArt: false,
     scene: [

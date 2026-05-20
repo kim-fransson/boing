@@ -1,7 +1,5 @@
-import { HALF_HEIGHT, WIDTH } from "../constants";
+import { BAT_MARGIN, BAT_MAX_Y, BAT_MIN_Y, HALF_HEIGHT, WIDTH } from "../constants";
 import { Layer } from "../layers";
-
-const BAT_MARGIN = 40;
 
 export const BAT_STATES = {
     'normal': 0,
@@ -15,19 +13,15 @@ export class Bat {
         this.player = player;
         this.x = player === 0 ? BAT_MARGIN : WIDTH - BAT_MARGIN;
         this.y = HALF_HEIGHT;
-        this.bat = null;
+        this.bat = this.scene.add
+            .image(this.x, this.y, `bat${this.player}${BAT_STATES['normal']}`)
+            .setDepth(Layer.bats);
 
         if (moveFunction) {
             this.moveFunction = moveFunction;
         } else {
             // ai
         }
-    }
-
-    create() {
-        this.bat = this.scene.add
-            .image(this.x, this.y, `bat${this.player}${BAT_STATES.normal}`)
-            .setDepth(Layer.bats);
     }
 
     update() {
@@ -37,7 +31,7 @@ export class Bat {
 
         const dy = this.moveFunction()
 
-        this.y = Math.min(400, Math.max(80, this.y + dy));
+        this.y = Math.min(BAT_MAX_Y, Math.max(BAT_MIN_Y, this.y + dy));
 
         this.bat.setPosition(this.x, this.y);
     }
