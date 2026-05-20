@@ -54,6 +54,19 @@ export class Ball {
                     this.dy = Math.min(Math.max(this.dy, -1), 1);
                     this.speed += 0.5;
                     [this.dx, this.dy] = normalize(this.dx, this.dy);
+
+                    const hitVariant = Math.floor(Math.random() * 5);
+                    this.scene.sound.play(`hit${hitVariant}`);
+
+                    if (this.speed <= 10) {
+                        this.scene.sound.play('hitSlow');
+                    } else if (this.speed <= 12) {
+                        this.scene.sound.play('hitMedium');
+                    } else if (this.speed <= 16) {
+                        this.scene.sound.play('hitFast');
+                    } else {
+                        this.scene.sound.play('hitVeryFast');
+                    }
                 }
             }
 
