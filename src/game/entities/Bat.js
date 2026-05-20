@@ -9,12 +9,14 @@ export const BAT_STATES = {
 
 export class Bat {
     constructor(scene, player, moveFunction) {
+        this.state = BAT_STATES.normal;
+        this.stateTimer = 0;
         this.scene = scene;
         this.player = player;
         this.x = player === 0 ? BAT_MARGIN : WIDTH - BAT_MARGIN;
         this.y = HALF_HEIGHT;
         this.bat = this.scene.add
-            .image(this.x, this.y, `bat${this.player}${BAT_STATES['normal']}`)
+            .image(this.x, this.y, `bat${this.player}${this.state}`)
             .setDepth(Layer.bats);
 
         if (moveFunction) {
@@ -24,7 +26,29 @@ export class Bat {
         }
     }
 
+    setState(state, frames) {
+        this.state = state;
+        this.stateTimer = frames;
+        this.applyTexture();
+    }
+
+    onBallHit() {
+        this.setState(BAT_STATES['ball-hit'], 10);
+    }
+
+
+    applyTexture() {
+        this.bat.setTexture(`bat${this.player}${this.state}`);
+    }
+
     update() {
+        if (this.stateTimer > 0) {
+            this.stateTimer--;
+            if (this.stateTimer === 0) {
+                this.setState(BAT_STATES.normal, 0);
+            }
+        }
+
         if (!this.moveFunction) {
             return;
         }

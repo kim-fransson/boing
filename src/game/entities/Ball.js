@@ -49,6 +49,8 @@ export class Ball {
                 const isBatCollision = differenceY > -BAT_HALF_HEIGHT && differenceY < BAT_HALF_HEIGHT;
 
                 if (isBatCollision) {
+                    bat.onBallHit();
+
                     this.dx = -this.dx;
                     this.dy = differenceY / BAT_HEIGHT;
                     this.dy = Math.min(Math.max(this.dy, -1), 1);

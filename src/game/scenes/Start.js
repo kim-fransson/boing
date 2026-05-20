@@ -62,7 +62,7 @@ export class Start extends Phaser.Scene {
     }
 
     create() {
-        this.game.sound.volume = 0.0;
+        this.game.sound.volume = 0.3;
         this.themeMusic = this.sound.add('theme', { loop: true, volume: 0.0 });
         this.themeMusic.play();
 
