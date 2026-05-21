@@ -2,6 +2,7 @@ import {
     BALL_INITIAL_DX,
     BALL_INITIAL_DY,
     BALL_INITIAL_SPEED,
+    BALL_SPEED_INCREMENT,
     BALL_WALL_DISTANCE,
     BAT_HALF_HEIGHT,
     BAT_HEIGHT,
@@ -60,7 +61,7 @@ export class Ball {
                     this.dx = -this.dx;
                     this.dy = differenceY / BAT_HEIGHT;
                     this.dy = Math.min(Math.max(this.dy, -1), 1);
-                    this.speed += 0.5;
+                    this.speed += BALL_SPEED_INCREMENT;
                     [this.dx, this.dy] = normalize(this.dx, this.dy);
 
                     const hitVariant = Math.floor(Math.random() * 5);
@@ -88,7 +89,9 @@ export class Ball {
             }
         }
 
-
+        if (this.isOut()) {
+            return;
+        }
 
         this.ball.setPosition(this.x, this.y);
     }

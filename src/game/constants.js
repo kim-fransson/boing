@@ -13,12 +13,15 @@ export const BAT_HALF_WIDTH = 9;
 export const BAT_HEIGHT = 128;
 export const BAT_HALF_HEIGHT = 64;
 
-export const BALL_INITIAL_SPEED = 4;
-export const BALL_INITIAL_DX = -1;
+export const BALL_RESPAWN_DELAY_MS = 2000;
+
+export const BALL_INITIAL_SPEED = 5;
+export const BALL_SPEED_INCREMENT = 0.5;
+export const BALL_INITIAL_DX = 0;
 export const BALL_INITIAL_DY = 0;
 export const BALL_WALL_DISTANCE = 220;
 export const BALL_SIZE = 14;
 export const BALL_HALF_SIZE = 7;
 
 export const PLAY_AREA = (HALF_WIDTH - BAT_MARGIN) - BAT_HALF_WIDTH - BALL_HALF_SIZE;
-
+export const MAX_SCORE = 11;

@@ -1,4 +1,4 @@
-import { WIDTH } from "./constants";
+import { BALL_RESPAWN_DELAY_MS, WIDTH } from "./constants";
 import { Ball, Bat, BAT_STATES } from "./entities";
 import { Layer } from "./layers";
 
@@ -8,10 +8,9 @@ class Game {
      */
     constructor(scene, controls = []) {
         this.scene = scene;
-        this.table = null;
         this.bats = [new Bat(scene, 0, controls[0]), new Bat(scene, 1, controls[1])];
         this.ball = new Ball(scene);
-        this.respawnTimer = 0;
+        this.waitingForBallRespawn = false;
     }
 
     create() {
@@ -54,29 +53,41 @@ class Game {
         sprite.once('animationcomplete', () => sprite.destroy());
     }
 
+    onBallScored() {
+        const scoringPlayer = this.ball.x < WIDTH ? 1 : 0;
+        const losingPlayer = 1 - scoringPlayer;
+        const newDirection = this.losingPlayer === 0 ? -1 : 1;
+
+        this.scene.sound.play('scoreGoal');
+        this.ball.ball.setVisible(false);
+        this.bats[losingPlayer].setState(BAT_STATES['scored-against']);
+        this.showScoreFlash(losingPlayer);
+        this.waitingForBallRespawn = true;
+        this.scene.time.delayedCall(
+            BALL_RESPAWN_DELAY_MS,
+            () => this.respawnBall(losingPlayer, newDirection),
+            [],
+            this
+        );
+    }
+
+    respawnBall(losingPlayer, newDirection) {
+        this.waitingForBallRespawn = false;
+        this.hideScoreFlash();
+        this.bats[losingPlayer].setState(BAT_STATES.normal);
+        this.ball = new Ball(this.scene, newDirection);
+    }
+
     update() {
         this.bats.forEach((bat) => bat.update());
 
-        if (this.respawnTimer > 0) {
-            this.respawnTimer--;
-            if (this.respawnTimer === 0) {
-                this.hideScoreFlash();
-                this.bats[this.losingPlayer].setState(BAT_STATES.normal);
-                this.ball = new Ball(this.scene, this.newDirection);
-            }
+        if (this.waitingForBallRespawn) {
             return;
         }
 
         this.ball.update();
         if (this.ball.isOut()) {
-            this.scoringPlayer = this.ball.x < WIDTH ? 1 : 0;
-            this.losingPlayer = 1 - this.scoringPlayer;
-            this.newDirection = this.losingPlayer === 0 ? -1 : 1;
-            this.scene.sound.play('scoreGoal');
-            this.ball.ball.setVisible(false);
-            this.bats[this.losingPlayer].setState(BAT_STATES['scored-against']);
-            this.showScoreFlash(this.losingPlayer);
-            this.respawnTimer = 60;
+            this.onBallScored();
         }
     }
 }
