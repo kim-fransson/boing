@@ -1,4 +1,4 @@
-import { BAT_MARGIN, BAT_MAX_Y, BAT_MIN_Y, HALF_HEIGHT, WIDTH } from "../constants";
+import { AI_SPEED, BAT_MARGIN, BAT_MAX_Y, BAT_MIN_Y, HALF_HEIGHT, HALF_WIDTH, WIDTH } from "../constants";
 import { Layer } from "../layers";
 
 export const BAT_STATES = {
@@ -22,7 +22,7 @@ export class Bat {
         if (moveFunction) {
             this.moveFunction = moveFunction;
         } else {
-            // ai
+            this.moveFunction = this.aiMove.bind(this);
         }
     }
 
@@ -39,6 +39,20 @@ export class Bat {
 
     applyTexture() {
         this.bat.setTexture(`bat${this.player}${this.state}`);
+    }
+
+    aiMove() {
+        const distanceToBall = Math.abs(this.scene.game.ball.x - this.x);
+
+        const targetY1 = HALF_HEIGHT;
+        const targetY2 = this.scene.game.ball.y + this.scene.game.aiOffset;
+
+        const weight1 = Math.min(1, distanceToBall / HALF_WIDTH);
+        const weight2 = 1 - weight1;
+
+        const targetY = (weight1 * targetY1) + (weight2 * targetY2);
+
+        return Math.min(AI_SPEED, Math.max(-AI_SPEED, targetY - this.y));
     }
 
     update() {

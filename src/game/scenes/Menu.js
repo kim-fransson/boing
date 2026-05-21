@@ -10,7 +10,7 @@ export class Menu extends Phaser.Scene {
     create() {
         this.selectedMenuIndex = 0;
 
-        this.game = new Game(this);
+        this.game = new Game(this, [], true);
         this.game.create();
 
         this.menuImages = [0, 1].map((i) =>

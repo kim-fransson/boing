@@ -55,6 +55,7 @@ export class Ball {
                 const isBatCollision = differenceY > -BAT_HALF_HEIGHT && differenceY < BAT_HALF_HEIGHT;
 
                 if (isBatCollision) {
+                    this.scene.game.aiOffset = Math.floor(Math.random() * 21 - 10);
                     bat.onBallHit();
                     this.scene.game.spawnImpact(this.x - newDirX * 10, this.y);
 
@@ -65,9 +66,12 @@ export class Ball {
                     [this.dx, this.dy] = normalize(this.dx, this.dy);
 
                     const hitVariant = Math.floor(Math.random() * 5);
-                    this.scene.sound.play(`hit${hitVariant}`);
+                    !this.scene.game.isAttractMode && this.scene.sound.play(`hit${hitVariant}`);
 
-                    if (this.speed <= 10) {
+                    if (this.scene.game.isAttractMode) {
+                        continue;
+                    }
+                    else if (this.speed <= 10) {
                         this.scene.sound.play('hitSlow');
                     } else if (this.speed <= 12) {
                         this.scene.sound.play('hitMedium');
@@ -83,9 +87,11 @@ export class Ball {
                 this.dy = -this.dy;
                 this.y += this.dy;
                 this.scene.game.spawnImpact(this.x, this.y);
-                this.scene.sound.play('bounceSynth');
-                const bounceVariant = Math.floor(Math.random() * 5);
-                this.scene.sound.play(`bounce${bounceVariant}`);
+                if (!this.scene.game.isAttractMode) {
+                    this.scene.sound.play('bounceSynth');
+                    const bounceVariant = Math.floor(Math.random() * 5);
+                    this.scene.sound.play(`bounce${bounceVariant}`);
+                }
             }
         }
 

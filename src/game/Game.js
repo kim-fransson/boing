@@ -6,7 +6,7 @@ class Game {
     /**
      * @param {Phaser.Scene} scene 
      */
-    constructor(scene, controls = []) {
+    constructor(scene, controls = [], isAttractMode = false) {
         this.scene = scene;
         this.bats = [new Bat(scene, 0, controls[0]), new Bat(scene, 1, controls[1])];
         this.ball = new Ball(scene);
@@ -15,6 +15,8 @@ class Game {
             new Score(this.scene, 0, 0),
             new Score(this.scene, 0, 1),
         ];
+        this.aiOffset = 0;
+        this.isAttractMode = isAttractMode;
     }
 
     create() {
@@ -63,7 +65,7 @@ class Game {
         const newDirection = losingPlayer === 0 ? -1 : 1;
 
         this.scores[scoringPlayer].setScore(this.scores[scoringPlayer].score + 1);
-        this.scene.sound.play('scoreGoal');
+        !this.isAttractMode && this.scene.sound.play('scoreGoal');
         this.ball.ball.setVisible(false);
         this.bats[losingPlayer].setState(BAT_STATES['scored-against']);
         this.showScoreFlash(losingPlayer);
@@ -87,7 +89,12 @@ class Game {
         this.bats[losingPlayer].setState(BAT_STATES.normal);
         this.scores[scoringPlayer].display();
 
-        const isGameOver = this.scores[scoringPlayer].score >= MAX_SCORE;
+        const scoringPlayerScore = this.scores[scoringPlayer].score;
+        const losingPlayerScore = this.scores[losingPlayer].score;
+
+        const scoreDifference = Math.abs(scoringPlayerScore - losingPlayerScore);
+
+        const isGameOver = (scoringPlayerScore >= MAX_SCORE && scoreDifference >= 2) && !this.isAttractMode;
         if (isGameOver) {
             this.scene.showGameOver();
         } else {
