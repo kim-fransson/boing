@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import Game from '../Game';
 import { PLAYER_SPEED } from '../constants';
+import { Layer } from '../layers';
 
 export class Play extends Phaser.Scene {
     constructor() {
@@ -36,16 +37,29 @@ export class Play extends Phaser.Scene {
     create() {
         this.p1Keys = this.input.keyboard.addKeys('DOWN, z, UP, a');
         this.p2Keys = this.input.keyboard.addKeys('m,k');
+        this.general = this.input.keyboard.addKeys('SPACE');
 
         const controls = [
             this.p1Controls.bind(this),
             this.p2Controls.bind(this),
         ];
 
+        this.general.SPACE.on('down', () => this.gameOver && this.scene.start('Menu'));
+
         this.game = new Game(this, controls);
         this.game.create();
+        this.gameOver = false;
     }
+
+    showGameOver() {
+        this.gameOver = true;
+        this.add.image(0, 0, 'over').setOrigin(0, 0).setDepth(Layer.gameOver);
+    }
+
     update() {
+        if (this.gameOver) {
+            return;
+        }
         this.game.update();
     }
 }

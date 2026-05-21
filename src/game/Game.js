@@ -1,4 +1,4 @@
-import { BALL_RESPAWN_DELAY_MS, WIDTH } from "./constants";
+import { BALL_RESPAWN_DELAY_MS, MAX_SCORE, WIDTH } from "./constants";
 import { Ball, Bat, BAT_STATES, Score } from "./entities";
 import { Layer } from "./layers";
 
@@ -60,7 +60,7 @@ class Game {
     onBallScored() {
         const scoringPlayer = this.ball.x < WIDTH ? 1 : 0;
         const losingPlayer = 1 - scoringPlayer;
-        const newDirection = this.losingPlayer === 0 ? -1 : 1;
+        const newDirection = losingPlayer === 0 ? -1 : 1;
 
         this.scores[scoringPlayer].setScore(this.scores[scoringPlayer].score + 1);
         this.scene.sound.play('scoreGoal');
@@ -68,20 +68,31 @@ class Game {
         this.bats[losingPlayer].setState(BAT_STATES['scored-against']);
         this.showScoreFlash(losingPlayer);
         this.waitingForBallRespawn = true;
+
+
         this.scene.time.delayedCall(
             BALL_RESPAWN_DELAY_MS,
             () => this.respawnBall(losingPlayer, newDirection),
             [],
             this
         );
+
+
     }
 
     respawnBall(losingPlayer, newDirection) {
+        const scoringPlayer = 1 - losingPlayer;
         this.waitingForBallRespawn = false;
         this.hideScoreFlash();
         this.bats[losingPlayer].setState(BAT_STATES.normal);
-        this.scores[1 - losingPlayer].display();
-        this.ball = new Ball(this.scene, newDirection);
+        this.scores[scoringPlayer].display();
+
+        const isGameOver = this.scores[scoringPlayer].score >= MAX_SCORE;
+        if (isGameOver) {
+            this.scene.showGameOver();
+        } else {
+            this.ball = new Ball(this.scene, newDirection);
+        }
     }
 
     update() {

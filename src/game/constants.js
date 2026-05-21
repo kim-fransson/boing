@@ -17,14 +17,14 @@ export const BALL_RESPAWN_DELAY_MS = 1500;
 
 export const BALL_INITIAL_SPEED = 5;
 export const BALL_SPEED_INCREMENT = 0.5;
-export const BALL_INITIAL_DX = 0;
+export const BALL_INITIAL_DX = -1;
 export const BALL_INITIAL_DY = 0;
 export const BALL_WALL_DISTANCE = 220;
 export const BALL_SIZE = 14;
 export const BALL_HALF_SIZE = 7;
 
 export const PLAY_AREA = (HALF_WIDTH - BAT_MARGIN) - BAT_HALF_WIDTH - BALL_HALF_SIZE;
-export const MAX_SCORE = 11;
+export const MAX_SCORE = 1;
 
 export const SCORE_Y = 46;
 export const SCORE_BASE_X = 255;

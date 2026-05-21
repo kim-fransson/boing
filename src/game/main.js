@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { HEIGHT, WIDTH } from './constants.js';
-import { Start, Menu, Play, GameOver } from './scenes/index.js';
+import { Start, Menu, Play } from './scenes/index.js';
 
 const config = {
     type: Phaser.AUTO,
@@ -15,7 +15,6 @@ const config = {
         Start,
         Menu,
         Play,
-        GameOver
     ],
     scale: {
         mode: Phaser.Scale.FIT,
