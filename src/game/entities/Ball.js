@@ -8,6 +8,7 @@ import {
     HALF_HEIGHT,
     HALF_WIDTH,
     PLAY_AREA,
+    WIDTH,
 } from "../constants";
 import { Layer } from "../layers";
 import { normalize } from "../utils";
@@ -22,6 +23,10 @@ export class Ball {
         this.dy = dy;
 
         this.ball = this.scene.add.image(this.x, this.y, 'ball').setDepth(Layer.ball);
+    }
+
+    isOut() {
+        return this.x < 0 || this.x > WIDTH;
     }
 
     update() {
