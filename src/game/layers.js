@@ -1,5 +1,6 @@
 export const Layer = {
     table: 0,
+    score: 1,
     scoreFlash: 5,
     ball: 10,
     bats: 10,

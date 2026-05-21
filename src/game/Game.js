@@ -1,5 +1,5 @@
 import { BALL_RESPAWN_DELAY_MS, WIDTH } from "./constants";
-import { Ball, Bat, BAT_STATES } from "./entities";
+import { Ball, Bat, BAT_STATES, Score } from "./entities";
 import { Layer } from "./layers";
 
 class Game {
@@ -11,6 +11,10 @@ class Game {
         this.bats = [new Bat(scene, 0, controls[0]), new Bat(scene, 1, controls[1])];
         this.ball = new Ball(scene);
         this.waitingForBallRespawn = false;
+        this.scores = [
+            new Score(this.scene, 0, 0),
+            new Score(this.scene, 0, 1),
+        ];
     }
 
     create() {
@@ -58,6 +62,7 @@ class Game {
         const losingPlayer = 1 - scoringPlayer;
         const newDirection = this.losingPlayer === 0 ? -1 : 1;
 
+        this.scores[scoringPlayer].setScore(this.scores[scoringPlayer].score + 1);
         this.scene.sound.play('scoreGoal');
         this.ball.ball.setVisible(false);
         this.bats[losingPlayer].setState(BAT_STATES['scored-against']);
@@ -75,6 +80,7 @@ class Game {
         this.waitingForBallRespawn = false;
         this.hideScoreFlash();
         this.bats[losingPlayer].setState(BAT_STATES.normal);
+        this.scores[1 - losingPlayer].display();
         this.ball = new Ball(this.scene, newDirection);
     }
 
