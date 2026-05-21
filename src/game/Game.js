@@ -85,9 +85,7 @@ class Game {
     respawnBall(losingPlayer, newDirection) {
         const scoringPlayer = 1 - losingPlayer;
         this.waitingForBallRespawn = false;
-        this.hideScoreFlash();
-        this.bats[losingPlayer].setState(BAT_STATES.normal);
-        this.scores[scoringPlayer].display();
+
 
         const scoringPlayerScore = this.scores[scoringPlayer].score;
         const losingPlayerScore = this.scores[losingPlayer].score;
@@ -98,6 +96,9 @@ class Game {
         if (isGameOver) {
             this.scene.showGameOver();
         } else {
+            this.hideScoreFlash();
+            this.bats[losingPlayer].setState(BAT_STATES.normal);
+            this.scores[scoringPlayer].display();
             this.ball = new Ball(this.scene, newDirection);
         }
     }

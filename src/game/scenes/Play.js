@@ -41,7 +41,7 @@ export class Play extends Phaser.Scene {
 
         const controls = [
             this.p1Controls.bind(this),
-            this.players === 2 ?? this.p2Controls.bind(this),
+            this.players === 2 ? this.p2Controls.bind(this) : undefined,
         ];
 
         this.general.SPACE.on('down', () => this.gameOver && this.scene.start('Menu'));
