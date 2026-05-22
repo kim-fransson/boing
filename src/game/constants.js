@@ -17,7 +17,7 @@ export const BAT_HALF_HEIGHT = 64;
 export const BALL_RESPAWN_DELAY_MS = 1000;
 
 export const BALL_INITIAL_SPEED = 5;
-export const BALL_SPEED_INCREMENT = 0.5;
+export const BALL_SPEED_INCREMENT = 1;
 export const BALL_INITIAL_DX = -1;
 export const BALL_INITIAL_DY = 0;
 export const BALL_WALL_DISTANCE = 220;
